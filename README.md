@@ -12,6 +12,8 @@ LLM: OpenAI
 Memory: PostgreSQL
 Integrations: Outlook (OAuth), Telegram
 Live Demo & Architecture Diagram
+
+
 <a href="https://www.loom.com/share/16ad3d068d73473ca92c8728e2e49b2e" target="_blank">
   <img src="https://img.shields.io/badge/Demo-Click_to_Watch-CCFF00?style=for-the-badge" alt="Watch Demo" />
 </a>
