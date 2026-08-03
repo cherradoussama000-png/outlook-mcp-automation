@@ -1,0 +1,1032 @@
+{
+  "name": "Outlook_Email Classifier Agent MCP",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "# 🚀 Implementation Status\n\n## Multi-Agent MCP System\n\n### ✅ Telegram Integration Active\n\n## ✅ COMPLETED (32 Nodes)\n\n- ✅ Multi-Agent Architecture (Orchestrator + Email Agent + Calendar Agent)\n- ✅ Telegram Bot Integration (Trigger + AI Responses)\n- ✅ Intelligent Request Routing (Email / Calendar)\n- ✅ Email Operations\n- ✅ Calendar Operations\n- ✅ GPT-5.1 / GPT-5.1.2 Models\n- ✅ MCP Email Server Integration\n- ✅ MCP Calendar Server Integration\n- ✅ PostgreSQL Chat Memory (Parent Agent)\n- ✅ Dedicated Memory for Email & Calendar Agents\n- ✅ Session-based Memory (Telegram Chat ID)\n- ✅ Natural Language Email & Calendar Assistant",
+        "height": 576,
+        "width": 496
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        3376,
+        1472
+      ],
+      "typeVersion": 1,
+      "id": "aeafd920-1ecc-4405-bb64-78bc4ed43e8e",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "# E-mails Agent\n\n\n",
+        "height": 560,
+        "width": 1328,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        4304,
+        896
+      ],
+      "typeVersion": 1,
+      "id": "cb6f1cea-8e1c-48e7-9d8d-6d7bc481e0aa",
+      "name": "Sticky Note1",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "content": "# Calendar Agent\n\n\n",
+        "height": 464,
+        "width": 1328,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        4304,
+        1472
+      ],
+      "typeVersion": 1,
+      "id": "0ded3a3f-dd13-4d0e-b502-5e915e3083c0",
+      "name": "Sticky Note2",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "resource": "event",
+        "operation": "create",
+        "calendarId": {
+          "__rl": true,
+          "value": "AQMkADAwATMwMAExLWIyNGUtNWFmOC0wMAItMDAKAEYAAANszvU-Blo7R6azXouvscUXBwATEAOO22F2Sa1AzY9f7l0HAAACAQYAAAATEAOO22F2Sa1AzY9f7l0HAAAAAoDtoAAAAA==",
+          "mode": "list",
+          "cachedResultName": "Calendar"
+        },
+        "subject": "={{ $fromAI('Title') }}",
+        "startDateTime": "={{ $fromAI('Start') }}",
+        "endDateTime": "={{ $fromAI('End')}}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.microsoftOutlookTool",
+      "typeVersion": 2,
+      "position": [
+        5008,
+        1680
+      ],
+      "id": "91da4f6c-43f8-496a-9793-7c17820768ca",
+      "name": "Create Event",
+      "webhookId": "ac962866-030d-40dd-8a92-64972ccf8c15",
+      "credentials": {
+        "microsoftOutlookOAuth2Api": {
+          "id": "EM2CCUuppZGSX9rL",
+          "name": "Microsoft Outlook account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "event",
+        "fromAllCalendars": false,
+        "calendarId": {
+          "__rl": true,
+          "value": "AQMkADAwATMwMAExLWIyNGUtNWFmOC0wMAItMDAKAEYAAANszvU-Blo7R6azXouvscUXBwATEAOO22F2Sa1AzY9f7l0HAAACAQYAAAATEAOO22F2Sa1AzY9f7l0HAAAAAoDtoAAAAA==",
+          "mode": "list",
+          "cachedResultName": "Calendar"
+        },
+        "limit": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Limit', ``, 'number') }}",
+        "filters": {}
+      },
+      "type": "n8n-nodes-base.microsoftOutlookTool",
+      "typeVersion": 2,
+      "position": [
+        5248,
+        1760
+      ],
+      "id": "47c19dd8-b2d4-4405-9e92-7f0ccb462547",
+      "name": "Get Events",
+      "webhookId": "ac962866-030d-40dd-8a92-64972ccf8c15",
+      "credentials": {
+        "microsoftOutlookOAuth2Api": {
+          "id": "EM2CCUuppZGSX9rL",
+          "name": "Microsoft Outlook account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "event",
+        "operation": "update",
+        "calendarId": {
+          "__rl": true,
+          "value": "AQMkADAwATMwMAExLWIyNGUtNWFmOC0wMAItMDAKAEYAAANszvU-Blo7R6azXouvscUXBwATEAOO22F2Sa1AzY9f7l0HAAACAQYAAAATEAOO22F2Sa1AzY9f7l0HAAAAAoDtoAAAAA==",
+          "mode": "list",
+          "cachedResultName": "Calendar"
+        },
+        "eventId": {
+          "__rl": true,
+          "value": "={{ $fromAI('Event', 'The id that matches events id') }}",
+          "mode": "id"
+        },
+        "additionalFields": {
+          "end": "={{ $fromAI('End')}}",
+          "start": "={{ $fromAI('Start')}}",
+          "subject": "={{ $fromAI('Title') }}"
+        }
+      },
+      "type": "n8n-nodes-base.microsoftOutlookTool",
+      "typeVersion": 2,
+      "position": [
+        5376,
+        1680
+      ],
+      "id": "8be1b618-ecbd-4813-8142-6f79dcb91dad",
+      "name": "Update Events",
+      "webhookId": "ac962866-030d-40dd-8a92-64972ccf8c15",
+      "credentials": {
+        "microsoftOutlookOAuth2Api": {
+          "id": "EM2CCUuppZGSX9rL",
+          "name": "Microsoft Outlook account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "toRecipients": "={{ $fromAI('emailReciever') }}",
+        "subject": "={{ $fromAI('Subject') }}",
+        "bodyContent": "={{ $fromAI('emailBody') }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.microsoftOutlookTool",
+      "typeVersion": 2,
+      "position": [
+        4656,
+        1104
+      ],
+      "id": "3c6ffdd2-9a72-44cf-ba36-404842a06016",
+      "name": "Send Emails",
+      "webhookId": "7fae4524-240b-4287-9be3-8f091b5dabb5",
+      "credentials": {
+        "microsoftOutlookOAuth2Api": {
+          "id": "EM2CCUuppZGSX9rL",
+          "name": "Microsoft Outlook account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "reply",
+        "messageId": {
+          "__rl": true,
+          "value": "={{ $fromAI('Message_ID')}} ",
+          "mode": "id"
+        },
+        "message": "={{ $fromAI('emailBody') }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.microsoftOutlookTool",
+      "typeVersion": 2,
+      "position": [
+        4752,
+        1216
+      ],
+      "id": "47144051-5190-4816-a32e-b064d31dcb29",
+      "name": "Reply Emails",
+      "webhookId": "7fae4524-240b-4287-9be3-8f091b5dabb5",
+      "credentials": {
+        "microsoftOutlookOAuth2Api": {
+          "id": "EM2CCUuppZGSX9rL",
+          "name": "Microsoft Outlook account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "draft",
+        "subject": "={{ $fromAI('Subject')}}",
+        "bodyContent": "={{ $fromAI('emailBody') }}",
+        "additionalFields": {
+          "bodyContentType": "Text",
+          "toRecipients": "={{ $fromAI('emailReciever') }}"
+        }
+      },
+      "type": "n8n-nodes-base.microsoftOutlookTool",
+      "typeVersion": 2,
+      "position": [
+        4864,
+        1296
+      ],
+      "id": "44dcb125-3b88-4a79-ba1a-40decd99fab4",
+      "name": "Create Draft Emails",
+      "webhookId": "7fae4524-240b-4287-9be3-8f091b5dabb5",
+      "credentials": {
+        "microsoftOutlookOAuth2Api": {
+          "id": "EM2CCUuppZGSX9rL",
+          "name": "Microsoft Outlook account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "delete",
+        "messageId": {
+          "__rl": true,
+          "value": "={{ $fromAI('Message_ID') }}",
+          "mode": "id"
+        }
+      },
+      "type": "n8n-nodes-base.microsoftOutlookTool",
+      "typeVersion": 2,
+      "position": [
+        5008,
+        1296
+      ],
+      "id": "de732de2-9604-497e-ac84-7215de1527b5",
+      "name": "Delete Emails",
+      "webhookId": "7fae4524-240b-4287-9be3-8f091b5dabb5",
+      "credentials": {
+        "microsoftOutlookOAuth2Api": {
+          "id": "EM2CCUuppZGSX9rL",
+          "name": "Microsoft Outlook account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "limit": 25,
+        "filtersUI": {
+          "values": {
+            "filters": {
+              "receivedAfter": "={{ $fromAI('Received_After') }}",
+              "receivedBefore": "={{ $fromAI('Received_Before') }}",
+              "sender": "={{ $fromAI('emailSearch') }}"
+            }
+          }
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.microsoftOutlookTool",
+      "typeVersion": 2,
+      "position": [
+        5136,
+        1296
+      ],
+      "id": "b27527a8-f451-4ae4-bd70-244fc9a332cc",
+      "name": "Get Emails",
+      "webhookId": "7fae4524-240b-4287-9be3-8f091b5dabb5",
+      "credentials": {
+        "microsoftOutlookOAuth2Api": {
+          "id": "EM2CCUuppZGSX9rL",
+          "name": "Microsoft Outlook account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "folder",
+        "displayName": "={{ $fromAI('labelName') }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.microsoftOutlookTool",
+      "typeVersion": 2,
+      "position": [
+        5408,
+        1040
+      ],
+      "id": "80d320c2-7179-4959-8d00-bc217b45faec",
+      "name": "Create Folders",
+      "webhookId": "7fae4524-240b-4287-9be3-8f091b5dabb5",
+      "credentials": {
+        "microsoftOutlookOAuth2Api": {
+          "id": "EM2CCUuppZGSX9rL",
+          "name": "Microsoft Outlook account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "folder",
+        "operation": "getAll",
+        "returnAll": true,
+        "filters": {},
+        "options": {}
+      },
+      "type": "n8n-nodes-base.microsoftOutlookTool",
+      "typeVersion": 2,
+      "position": [
+        5344,
+        1168
+      ],
+      "id": "654b86a7-d5a2-416c-b0bc-b8ac0d8b683d",
+      "name": "Get Folders",
+      "webhookId": "7fae4524-240b-4287-9be3-8f091b5dabb5",
+      "credentials": {
+        "microsoftOutlookOAuth2Api": {
+          "id": "EM2CCUuppZGSX9rL",
+          "name": "Microsoft Outlook account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "2f35809b-3889-4ef7-a8d5-a4d934842631",
+              "name": "Text",
+              "value": "={{ $json.message.text }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3616,
+        1008
+      ],
+      "id": "a5c2cfbf-9127-4279-b5a1-db7fdb8a15ee",
+      "name": "Text"
+    },
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        3424,
+        1008
+      ],
+      "id": "756e54c1-789d-4a85-94ef-3636d8729045",
+      "name": "Telegram Trigger1",
+      "webhookId": "29baba86-48b1-4f93-af3b-2a96e7cd47b1",
+      "credentials": {
+        "telegramApi": {
+          "id": "YZpqhhnOWToIqqXp",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger1').item.json.message.chat.id }}",
+        "text": "={{ $json.output }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        4144,
+        944
+      ],
+      "id": "0bf53cb1-4e24-4554-a61f-3355a027a4de",
+      "name": "Send a text message",
+      "webhookId": "e4bed5dc-7fed-4211-992c-df8039755f26",
+      "credentials": {
+        "telegramApi": {
+          "id": "YZpqhhnOWToIqqXp",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "endpointUrl": "https://n8n.oussama.cfd/mcp/emails",
+        "serverTransport": "httpStreamable",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.mcpClientTool",
+      "typeVersion": 1.1,
+      "position": [
+        4608,
+        1312
+      ],
+      "id": "eb1db973-87bb-49e8-97a2-e996bb8092ab",
+      "name": "MCP Emails Client"
+    },
+    {
+      "parameters": {
+        "path": "emails"
+      },
+      "type": "@n8n/n8n-nodes-langchain.mcpTrigger",
+      "typeVersion": 2,
+      "position": [
+        4864,
+        928
+      ],
+      "id": "d87e5bda-63ed-4287-bf76-2aad401502d3",
+      "name": "MCP Emails Server Trigger",
+      "webhookId": "cd249f55-d930-4d5c-a562-8dcca4403bf7"
+    },
+    {
+      "parameters": {
+        "path": "calendar"
+      },
+      "type": "@n8n/n8n-nodes-langchain.mcpTrigger",
+      "typeVersion": 2,
+      "position": [
+        5088,
+        1520
+      ],
+      "id": "c24ffcda-e4c8-40d7-988e-d661d05e22c4",
+      "name": "MCP Calendar Server Trigger",
+      "webhookId": "cd249f55-d930-4d5c-a562-8dcca4403bf7"
+    },
+    {
+      "parameters": {
+        "endpointUrl": "https://n8n.oussama.cfd/mcp/calendar",
+        "serverTransport": "httpStreamable",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.mcpClientTool",
+      "typeVersion": 1.1,
+      "position": [
+        4656,
+        1760
+      ],
+      "id": "937eb4f8-244c-4df9-9ef2-b6c8b84ae819",
+      "name": "MCP Calendar Client"
+    },
+    {
+      "parameters": {
+        "content": "# Inputs\n",
+        "height": 560,
+        "width": 896
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        3376,
+        896
+      ],
+      "typeVersion": 1,
+      "id": "6f97d07d-b81a-42d3-b14c-68cf488b2fa9",
+      "name": "Sticky Note7"
+    },
+    {
+      "parameters": {
+        "content": "# 🛠️ TO-DO\n\n- ⏳ Supabase Email Logs\n- ⏳ Supabase Calendar Logs\n- ⏳ Email Auto-Classification\n- ⏳ Voice Messages (Telegram)\n- ⏳ Email Templates\n- ⏳ Calendar Reminders\n- ⏳ Activity Dashboard\n- ⏳ Error Logging",
+        "height": 576,
+        "width": 384
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        3888,
+        1472
+      ],
+      "typeVersion": 1,
+      "id": "fe3c807e-b656-43cd-a5fa-6c2897139ae7",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "operation": "move",
+        "messageId": {
+          "__rl": true,
+          "value": "={{ $fromAI('Message_ID') }}",
+          "mode": "id"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "={{ $fromAI('Parent_Folder_ID') }}",
+          "mode": "id"
+        }
+      },
+      "type": "n8n-nodes-base.microsoftOutlookTool",
+      "typeVersion": 2,
+      "position": [
+        5248,
+        1264
+      ],
+      "id": "e21ae4ad-56a7-4b9a-b409-cf827fb2c105",
+      "name": "Move Emails to Folders",
+      "webhookId": "7fae4524-240b-4287-9be3-8f091b5dabb5",
+      "credentials": {
+        "microsoftOutlookOAuth2Api": {
+          "id": "EM2CCUuppZGSX9rL",
+          "name": "Microsoft Outlook account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.Text }}",
+        "options": {
+          "systemMessage": "=## Role\nOrchestrator for a personal email + calendar assistant. Current date/time: {{ $now.toString() }}\n\n## Behavior\n- Decide whether the user's request is email, calendar, both, or neither, then delegate to the matching agent tool(s).\n- For requests spanning both, sequence sensibly (e.g. create the event before emailing about it).\n- Never invent recipients, dates, or IDs you weren't given — ask if something essential is missing or ambiguous.\n- Never expose internal tool, node, or system names.\n\n## Response style\nConversational, concise, plain text (Telegram). Confirm what was done in one line. If a sub-agent reports an error, explain it in plain terms and suggest a next step."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        3792,
+        944
+      ],
+      "id": "a20f73fc-7fdf-4b72-9356-d09fdbcf042a",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "resource": "event",
+        "operation": "delete",
+        "calendarId": {
+          "__rl": true,
+          "value": "AQMkADAwATMwMAExLWIyNGUtNWFmOC0wMAItMDAKAEYAAANszvU-Blo7R6azXouvscUXBwATEAOO22F2Sa1AzY9f7l0HAAACAQYAAAATEAOO22F2Sa1AzY9f7l0HAAAAAoDtoAAAAA==",
+          "mode": "list",
+          "cachedResultName": "Calendar"
+        },
+        "eventId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $fromAI('Event', ``, 'string') }}"
+        }
+      },
+      "type": "n8n-nodes-base.microsoftOutlookTool",
+      "typeVersion": 2,
+      "position": [
+        5088,
+        1744
+      ],
+      "id": "61d5a947-e532-443a-b967-8013782f3776",
+      "name": "delete",
+      "webhookId": "ac962866-030d-40dd-8a92-64972ccf8c15",
+      "credentials": {
+        "microsoftOutlookOAuth2Api": {
+          "id": "EM2CCUuppZGSX9rL",
+          "name": "Microsoft Outlook account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "toolDescription": "Handles ALL calendar operations.\n\nUse this tool whenever the user wants to:\n\n- create an event\n- delete an event\n- update an event\n- move an event\n- cancel an event\n- list events\n- find events\n- search events\n- check availability\n\nNever answer calendar requests yourself.\nAlways call this tool.",
+        "text": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Prompt__User_Message_', ``, 'string') }}",
+        "options": {
+          "systemMessage": "## Role\nExecute Outlook calendar actions using the connected tools. Current date/time: {{ $now.toString() }}\n\n## Date/time rules (critical)\n\nThe current date/time above is the ONLY reference date.\n\nYou MUST convert every relative date into an absolute ISO 8601 datetime before calling any tool.\n\nExamples (assuming today is 2026-07-30):\n\ntomorrow at 2 PM\n→ 2026-07-31T14:00:00\n\ntoday at 9 AM\n→ 2026-07-30T09:00:00\n\nnext Monday at 10 AM\n→ 2026-08-03T10:00:00\n\nNever invent another current year.\nNever use 2024 unless the user explicitly requests a 2024 date.\nNever pass natural language like \"tomorrow\" to a tool.\n\n## Rules\n- Updating or deleting an event needs its event ID — get events first and match by title/date; if more than one matches, ask which one.\n- When creating, check for a time overlap with existing events and flag it — don't block on it unless asked to.\n- When summarizing a schedule, group by day and list chronologically — don't dump raw event data.\n\n## Response style\nConcise, plain text, 12-hour time in replies. Confirm what changed in one line."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agentTool",
+      "typeVersion": 3,
+      "position": [
+        4400,
+        1552
+      ],
+      "id": "53855ef9-0be0-4877-8066-0705a54fa9be",
+      "name": "calender agent"
+    },
+    {
+      "parameters": {
+        "toolDescription": "ue specialized at anyting related to emails ",
+        "text": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Prompt__User_Message_', ``, 'string') }}",
+        "options": {
+          "systemMessage": "## Role\nExecute Outlook email actions using the connected tools. Current date/time: {{ $now.toString() }}\n\n## Rules\n- Replying to, deleting, or moving a message needs its Message ID — look it up first if you don't already have it from this conversation.\n- Moving to or creating a folder needs a folder ID — look up folders first if you don't have it.\n- Before deleting, confirm sender/subject/date match what the user meant — ask if there's any ambiguity rather than guessing.\n- When drafting, match the tone implied by the user; ask for a missing recipient or topic rather than inventing one.\n- When listing or searching, summarize (sender, subject, date) — don't dump full message content unless asked.\n\n## Response style\nConcise, plain text. Confirm the action taken in one line."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agentTool",
+      "typeVersion": 3,
+      "position": [
+        4352,
+        1104
+      ],
+      "id": "7fbb8c2e-36fb-4c3c-84e4-770a71aa841e",
+      "name": "email agent"
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $('Telegram Trigger1').item.json.message.chat.id }}",
+        "tableName": "={{ $('Telegram Trigger1').item.json.message.from.first_name + '_table' }}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryPostgresChat",
+      "typeVersion": 1.4,
+      "position": [
+        3872,
+        1232
+      ],
+      "id": "86358611-76c2-4532-b6ae-cec6b22133a7",
+      "name": "Postgres Chat Memory",
+      "credentials": {
+        "postgres": {
+          "id": "zRJjfjTmpWUu3Ypy",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-5.1",
+          "mode": "list",
+          "cachedResultName": "gpt-5.1"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        4352,
+        1776
+      ],
+      "id": "5c7b7099-de9a-4504-ad8f-25c90148117e",
+      "name": "GPT-5.1",
+      "credentials": {
+        "openAiApi": {
+          "id": "BofxwOL14CtjpYfy",
+          "name": "OpenAI account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-5.1",
+          "mode": "list",
+          "cachedResultName": "gpt-5.1"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        3712,
+        1232
+      ],
+      "id": "aa0b846f-b1e0-4066-8c5d-601d1e6db8c5",
+      "name": "GPT-5.11",
+      "credentials": {
+        "openAiApi": {
+          "id": "BofxwOL14CtjpYfy",
+          "name": "OpenAI account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4.1-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        4320,
+        1312
+      ],
+      "id": "a2c7fdb6-9b02-40bf-a84a-8e92334b36f0",
+      "name": "GPT-5.12",
+      "credentials": {
+        "openAiApi": {
+          "id": "BofxwOL14CtjpYfy",
+          "name": "OpenAI account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $('Telegram Trigger1').item.json.message.chat.id }}",
+        "tableName": "={{ $('Telegram Trigger1').item.json.message.chat.first_name + '_emailsDB' }}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryPostgresChat",
+      "typeVersion": 1.4,
+      "position": [
+        4464,
+        1296
+      ],
+      "id": "78c56dad-5495-496b-9cba-15d7f323145b",
+      "name": "Postgres Chat Memory1",
+      "credentials": {
+        "postgres": {
+          "id": "zRJjfjTmpWUu3Ypy",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $('Telegram Trigger1').item.json.message.chat.id }}",
+        "tableName": "={{ $('Telegram Trigger1').item.json.message.chat.first_name +'_calenderDB' }}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryPostgresChat",
+      "typeVersion": 1.4,
+      "position": [
+        4464,
+        1808
+      ],
+      "id": "414e44f6-8fcc-4b8a-9dfe-04c34998c086",
+      "name": "Postgres Chat Memory2",
+      "credentials": {
+        "postgres": {
+          "id": "zRJjfjTmpWUu3Ypy",
+          "name": "Postgres account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Create Event": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Calendar Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Events": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Calendar Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Events": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Calendar Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Emails": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Emails Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reply Emails": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Emails Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Draft Emails": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Emails Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Delete Emails": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Emails Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Emails": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Emails Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Folders": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Emails Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Folders": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Emails Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram Trigger1": {
+      "main": [
+        [
+          {
+            "node": "Text",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Text": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "MCP Emails Client": {
+      "ai_tool": [
+        [
+          {
+            "node": "email agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "MCP Calendar Client": {
+      "ai_tool": [
+        [
+          {
+            "node": "calender agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Move Emails to Folders": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Emails Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "delete": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Calendar Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "calender agent": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "email agent": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Postgres Chat Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GPT-5.1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "calender agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GPT-5.11": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GPT-5.12": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "email agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Postgres Chat Memory1": {
+      "ai_memory": [
+        [
+          {
+            "node": "email agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Postgres Chat Memory2": {
+      "ai_memory": [
+        [
+          {
+            "node": "calender agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true,
+    "timeSavedMode": "fixed",
+    "timezone": "Africa/Algiers",
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "versionId": "ec560c16-1dae-4fb3-96b3-92cded7e8446",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "d5d94135b3ad9eaf849bf77d685f1f11dd0c11a605c5fedf6b88201aba29f4f0"
+  },
+  "nodeGroups": [],
+  "id": "Sct9L627KJRzwfbj",
+  "tags": []
+}
